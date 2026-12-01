@@ -29,6 +29,7 @@ This repository DOES NOT contain the data pipeline of the software observatory.
 ```
 
 `nginx.conf` routes:
+
 - `/api/` → Observatory API (`observatory-api:3500`)
 - `/licenses-mapping/` → Licenses Mapping API (`licenses-mapping:8000`)
 - `/github-metadata-api/` → GitHub Metadata API (`github-metadata-api:8080`)
@@ -57,11 +58,15 @@ The services need some directories that are **not tracked in this repository** b
 - `observatory-api-variables/` – database configuration for the Observatory API.
 - `observatory-dev-variables/` – database configuration for a development instance of the Observatory API. It is not referenced by the current `docker-compose.yml`.
 
-For the details of each variable (which keys the `.env` and `.ini` files must contain and what they mean), see the repository of the corresponding service: 
+For the details of each variable (which keys the `.env` and `.ini` files must contain and what they mean), see the repository of the corresponding service:
 
 - Observatory API – https://github.com/inab/observatory-api
 - GitHub Metadata API – https://github.com/inab/github-metadata-api
-- Licenses Mapping API – https://github.com/inab/license-mapping-api
+- Licenses Mapping API – https://github.com/inab/licenses-mapping
+
+The two `.pem` keys belong to the GitHub Apps `metadata-extractor-for-fairsoft` and `metadata-updater-for-fairsoft`, owned by the [inab](https://github.com/inab) organization, and must be obtained from there. For each app go to [INAB apps](https://github.com/organizations/inab/settings/apps), click **Edit** on the respective app, and under **Private keys** click **Generate a private key**. GitHub downloads `<app-name>.<date>.private-key.pem`; copy it to `github-metadata-api-variables/`. If the file name changes, update the references to it (the `.env` and `PRIVATE_KEY_PATH` in the scripts).
+
+> **Note:** Only owners of the inab organization can generate these keys. If you are not an owner, ask one to generate them for you.
 
 In addition, the `licenses-mapping` service mounts the host's `/home/user/.ssh/` at `/root/.ssh/`, so the SSH keys it needs must be present there.
 
