@@ -64,11 +64,11 @@ For the details of each variable (which keys the `.env` and `.ini` files must co
 - GitHub Metadata API – https://github.com/inab/github-metadata-api
 - Licenses Mapping API – https://github.com/inab/licenses-mapping
 
-The two `.pem` keys belong to the GitHub Apps `metadata-extractor-for-fairsoft` and `metadata-updater-for-fairsoft`, owned by the [inab](https://github.com/inab) organization, and must be obtained from there. For each app go to [INAB apps](https://github.com/organizations/inab/settings/apps), click **Edit** on the respective app, and under **Private keys** click **Generate a private key**. GitHub downloads `<app-name>.<date>.private-key.pem`; copy it to `github-metadata-api-variables/`. If the file name changes, update the references to it (the `.env` and `PRIVATE_KEY_PATH` in the scripts).
+The two `.pem` keys belong to the GitHub Apps `metadata-extractor-for-fairsoft` and `metadata-updater-for-fairsoft`, owned by the [inab](https://github.com/inab) organization, and must be obtained from there. For each app go to [INAB apps](https://github.com/organizations/inab/settings/apps), click **Edit** on the respective app, and under **Private keys** click **Generate a private key**. GitHub downloads `<app-name>.<date>.private-key.pem`; copy it to `github-metadata-api-variables/`. If the file name changes, update `EXTRACTOR_PRIVATE_KEY_PATH` / `UPDATER_PRIVATE_KEY_PATH` in `.env`.
 
 > **Note:** Only owners of the inab organization can generate these keys. If you are not an owner, ask one to generate them for you.
 
-In addition, the `licenses-mapping` service mounts the host's `/home/user/.ssh/` at `/root/.ssh/`, so the SSH keys it needs must be present there.
+In addition, the `licenses-mapping` service mounts a host SSH directory at `/root/.ssh/`, so the SSH keys it needs must be present there. The directory defaults to `/home/user/.ssh`; set the `SSH_DIR` environment variable (for example in a `.env` file next to `docker-compose.yml`) to use a different one.
 
 ## GitHub App diagnostic scripts
 
