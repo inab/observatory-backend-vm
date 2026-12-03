@@ -1,9 +1,15 @@
+import os
 import jwt
 import time
 import requests
+from pathlib import Path
+from dotenv import load_dotenv
 
-APP_ID = "983558"  # <-- pon aquí tu App ID
-PRIVATE_KEY_PATH = "metadata-extractor-for-fairsoft.2024-08-30.private-key.pem"
+# .env holds container paths (/app/variables/...): keep the file name, look in this folder
+HERE = Path(__file__).resolve().parent
+load_dotenv(HERE / ".env")
+APP_ID = os.environ["EXTRACTOR_APP_ID"]
+PRIVATE_KEY_PATH = HERE / Path(os.environ["EXTRACTOR_PRIVATE_KEY_PATH"]).name
 
 with open(PRIVATE_KEY_PATH, "r") as f:
     PRIVATE_KEY = f.read()

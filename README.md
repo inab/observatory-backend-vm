@@ -77,15 +77,15 @@ In addition, the `licenses-mapping` service mounts the host's `/home/user/.ssh/`
 - `check_installations_<app>.py` – lists the app's installations (installation ID and account).
 - `check_total_repos_<app>.py` – for each installation, creates an installation token and counts the repositories the app can access, then prints the total across all installations.
 
-The scripts load the private key from a path relative to the current directory, so run them from inside the directory:
+The scripts read the App IDs and private key file names from `github-metadata-api-variables/.env` (`EXTRACTOR_*` / `UPDATER_*`), the same file the API uses, and load the keys from their own directory:
 
 ```bash
 cd github-metadata-api-variables
-pip install "pyjwt[crypto]" requests
+pip install "pyjwt[crypto]" requests python-dotenv
 python check_total_repos_extractor.py
 ```
 
-If a private key is rotated, update `PRIVATE_KEY_PATH` in the matching scripts.
+If a private key is rotated, only `.env` needs to be updated.
 
 ## Requirements
 
@@ -104,6 +104,7 @@ docker compose up -d
 The Docker network MTU defaults to `1442`; override it with the `MTU` environment variable if needed.
 
 ## Access points
+
 - Observatory API – http://localhost:8080/api/
 - Licenses Mapping API – http://localhost:8080/licenses-mapping/
 - GitHub Metadata API – http://localhost:8080/github-metadata-api/
