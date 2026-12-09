@@ -1,10 +1,15 @@
+import os
 import jwt
 import time
 import requests
+from pathlib import Path
+from dotenv import load_dotenv
 
-APP_ID = "983619"  # <-- pon aquí tu App ID de GitHub
-
-PRIVATE_KEY_PATH = "metadata-updater-for-fairsoft.2024-08-30.private-key.pem"
+# .env holds container paths (/app/variables/...): keep the file name, look in this folder
+HERE = Path(__file__).resolve().parent
+load_dotenv(HERE / ".env")
+APP_ID = os.environ["UPDATER_APP_ID"]
+PRIVATE_KEY_PATH = HERE / Path(os.environ["UPDATER_PRIVATE_KEY_PATH"]).name
 
 # Leer la clave privada
 with open(PRIVATE_KEY_PATH, "r") as f:

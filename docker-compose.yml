@@ -21,7 +21,7 @@ services:
   licenses-mapping:
     image: emartps/license-mapping-api:main
     volumes:
-      - /home/user/.ssh/:/root/.ssh/
+      - ${SSH_DIR:-/home/user/.ssh}:/root/.ssh/
     env_file:
       - licenses-mapping-env/.env
     restart: unless-stopped
