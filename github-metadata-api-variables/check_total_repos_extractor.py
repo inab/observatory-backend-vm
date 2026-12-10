@@ -98,11 +98,18 @@ def main():
     print(f"Number of installations: {len(installations)}")
 
     grand_total_repos = 0
+    suspended = []
 
     for inst in installations:
         inst_id = inst["id"]
         account = inst["account"]["login"]
         print(f"\nInstallation {inst_id} on account '{account}'")
+
+        # A suspended installation refuses tokens (403), so skip it
+        if inst.get("suspended_at"):
+            print(f"  Suspended since {inst['suspended_at']}: skipped")
+            suspended.append(account)
+            continue
 
         installation_token = create_installation_token(jwt_token, inst_id)
         total_count, repos = get_repos_for_installation(installation_token)
@@ -112,6 +119,7 @@ def main():
 
     print("\n============================")
     print(f"Total repositories across all installations: {grand_total_repos}")
+    print(f"Suspended installations (not counted): {len(suspended)}")
     print("============================")
 
 if __name__ == "__main__":
