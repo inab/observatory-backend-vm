@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
 
   licenses-mapping:
-    image: emartps/license-mapping-api:main
+    image: ghcr.io/inab/licenses-mapping:v0.1.1
     volumes:
       - /home/user/.ssh/:/root/.ssh/
     env_file:
