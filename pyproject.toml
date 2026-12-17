@@ -1,0 +1,13 @@
+[project]
+name = "observatory-config-tools"
+version = "0.1.0"
+description = "Diagnostic scripts for the Software Observatory server configuration"
+requires-python = ">=3.10"
+dependencies = [
+    "pyjwt[crypto]",
+    "requests",
+    "python-dotenv",
+]
+
+[tool.uv]
+package = false

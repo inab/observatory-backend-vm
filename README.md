@@ -1,6 +1,6 @@
 # Software Observatory – Server Configuration
 
-This repository contains the configuration files needed to deploy the **Software Observatory** backend, that is, the services the front-end needs in order to work. 
+This repository contains the configuration files needed to deploy the **Software Observatory** backend, that is, the services the front-end needs in order to work.
 It provides a reproducible setup using Docker Compose, including:
 
 - **Nginx** – reverse proxy that routes traffic to the APIs.
@@ -21,6 +21,7 @@ This repository DOES NOT contain the data pipeline of the software observatory.
 ```
  docker-compose.yml          # Compose file defining all services
  nginx.conf                  # Nginx reverse proxy configuration
+ pyproject.toml / uv.lock    # Python dependencies of the diagnostic scripts
  github-metadata-api-variables/
  ├── check_installations_extractor.py   # GitHub App diagnostic scripts (see below)
  ├── check_installations_updater.py
@@ -77,12 +78,12 @@ In addition, the `licenses-mapping` service mounts a host SSH directory at `/roo
 - `check_installations_<app>.py` – lists the app's installations (installation ID and account).
 - `check_total_repos_<app>.py` – for each installation, creates an installation token and counts the repositories the app can access, then prints the total across all installations.
 
-The scripts read the App IDs and private key file names from `github-metadata-api-variables/.env` (`EXTRACTOR_*` / `UPDATER_*`), the same file the API uses, and load the keys from their own directory:
+The scripts read the App IDs and private key file names from `github-metadata-api-variables/.env` (`EXTRACTOR_*` / `UPDATER_*`), the same file the API uses, and load the keys from their own directory.
+
+Their dependencies are declared in `pyproject.toml` (pinned in `uv.lock`) at the repository root. With [uv](https://docs.astral.sh/uv/) installed, run them from the repository root; uv creates the virtual environment (`.venv/`) on the first run, e.g. for `check_total_repos_extractor.py`:
 
 ```bash
-cd github-metadata-api-variables
-pip install "pyjwt[crypto]" requests python-dotenv
-python check_total_repos_extractor.py
+uv run github-metadata-api-variables/check_total_repos_extractor.py
 ```
 
 If a private key is rotated, only `.env` needs to be updated.
@@ -91,6 +92,7 @@ If a private key is rotated, only `.env` needs to be updated.
 
 - [Docker](https://docs.docker.com/get-docker/) ≥ 20.10  
 - [Docker Compose](https://docs.docker.com/compose/) plugin  
+- [uv](https://docs.astral.sh/uv/) – only to run the GitHub App diagnostic scripts
 
 ## Usage
 
